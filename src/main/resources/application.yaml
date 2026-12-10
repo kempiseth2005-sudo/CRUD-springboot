@@ -1,0 +1,18 @@
+server:
+  port: 3031
+
+spring:
+  application:
+    name: CRUD
+
+  datasource:
+    url: jdbc:h2:mem:crud-db
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
