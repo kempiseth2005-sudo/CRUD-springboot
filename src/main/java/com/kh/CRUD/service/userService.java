@@ -4,8 +4,6 @@ import com.kh.CRUD.model.User;
 import com.kh.CRUD.repository.userRepository;
 
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
 import java.util.Optional;
@@ -23,7 +21,6 @@ public class userService {
         return userRepository.findAll();
     }
 
-    @PostMapping ("/users")
     public User create(User user) {
         user.setId(null);
         return userRepository.save(user);
@@ -54,8 +51,7 @@ public class userService {
                 });
     }
 
-    @PostMapping("/users")
-    public List<User> createUsers(@RequestBody List<User> users) {
+    public List<User> createUsers(List<User> users) {
         return userRepository.saveAll(users);
     }
 
